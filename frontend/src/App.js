@@ -1,0 +1,51 @@
+import React, { Suspense } from "react";
+import "components/FontawsomeIcons";
+
+import "./App.css";
+import "./dark.css";
+
+import Layout from "pages/_layouts/Home";
+import { BrowserRouter as Router, Switch, Route } from "react-router-dom";
+import { AppProvider } from "context/AppContext";
+import ErrorBoundary from "components/ErrorBoundary";
+import LoadingSkeleton from "components/LoadingSkeleton";
+import routes from "routes";
+import PageNotFound from "pages/PageNotFound";
+import Home from "pages/Home";
+
+function App() {
+    return (
+        <ErrorBoundary>
+            <AppProvider>
+                <Router>
+                    <Layout>
+                        <Suspense fallback={
+                            <div className="p-6">
+                                <LoadingSkeleton type="table" rows={8} />
+                            </div>
+                        }>
+                            <Switch>
+                                {routes.map((route) => (
+                                    <Route
+                                        path={route.path}
+                                        component={route.component}
+                                        key={route.path}
+                                    />
+                                ))}
+
+                                <Route path="/" exact>
+                                    <Home />
+                                </Route>
+                                <Route>
+                                    <PageNotFound />
+                                </Route>
+                            </Switch>
+                        </Suspense>
+                    </Layout>
+                </Router>
+            </AppProvider>
+        </ErrorBoundary>
+    );
+}
+
+export default App;

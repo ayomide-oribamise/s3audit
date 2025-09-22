@@ -1,0 +1,61 @@
+.d-tree-container {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.d-tree-node {
+  padding: 0;
+  margin: 2px 0;
+}
+
+.d-tree-toggler {
+  transition: transform 0.2s ease;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.d-tree-toggler:hover {
+  background-color: #f1f5f9;
+}
+
+.d-tree-toggler.active {
+  transform: rotate(90deg);
+  color: #3b82f6;
+}
+
+.d-tree-head {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.d-tree-head:hover {
+  background-color: #f8fafc;
+}
+
+.d-tree-head a {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+.d-tree-head a:hover {
+  color: #3b82f6;
+}
+
+.d-tree-content {
+  margin-left: 20px;
+  border-left: 1px solid #e2e8f0;
+  padding-left: 8px;
+}
